@@ -7,6 +7,7 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import DepthMeter from "./components/DepthMeter";
 import ProjectDetail from "./components/ProjectDetail";
+import SeaSurface from "./scenes/SeaSurface";
 import { profile, projects, ui } from "./content";
 
 const LANG_KEY = "rp-lang";
@@ -95,7 +96,9 @@ export default function App() {
       ) : (
         <main id="main" tabIndex={-1}>
           <Hero t={t} lang={lang} />
-          <div className="depth-step depth-step-hero-about" aria-hidden="true" />
+          <div className="depth-step depth-step-hero-about" aria-hidden="true">
+            <SeaSurface />
+          </div>
           <About t={t} lang={lang} />
           <div className="depth-step depth-step-about-projects" aria-hidden="true" />
           <Projects t={t} lang={lang} />

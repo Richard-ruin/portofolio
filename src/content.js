@@ -388,8 +388,8 @@ export const education = [
   },
   {
     // TODO(KONFIRMASI): nama kampus S1 (CV menulis "AMIKOM").
-    school: L("S1 Informatika", "Bachelor of Informatics"),
-    program: "",
+    school: L("AMIKOM", "AMIKOM University"),
+    program: L("S1 Informatika", "Bachelor of Informatics"),
     period: L("2026 – sekarang", "2026 – present"),
   },
   {

@@ -1,4 +1,4 @@
-import { Gull } from "./shapes";
+import { Fish, Gull } from "./shapes";
 
 function LagoonFish({
   x = 0,
@@ -202,6 +202,7 @@ function TropicalIsland() {
           strokeLinecap="round"
           opacity="0.55"
         />
+
         {/* Bintang laut pastel kecil */}
         <path
           d="M 326 410 l 3 6 l 7 1 l -5 4 l 1 7 l -6 -3 l -6 3 l 1 -7 l -5 -4 l 7 -1 z"
@@ -394,6 +395,43 @@ export default function Beach() {
       >
         <div className="bob" style={{ "--bob-dur": "11s" }}>
           <Gull width={30} />
+        </div>
+      </div>
+
+      {/* Riak cahaya permukaan laut tenang di sisi kiri */}
+      <svg
+        className="surface-shimmer-lines"
+        viewBox="0 0 600 120"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g fill="none" stroke="rgba(255,255,255,0.42)" strokeLinecap="round">
+          <path className="island-wave" d="M 36 42 Q 86 36 136 42" strokeWidth="2.4" />
+          <path className="island-wave island-wave-2" d="M 210 68 Q 272 61 334 68" strokeWidth="2.2" />
+          <path className="island-wave island-wave-3" d="M 96 92 Q 148 86 200 92" strokeWidth="2" />
+          <path className="island-wave" d="M 380 48 Q 430 42 480 48" strokeWidth="1.8" />
+        </g>
+      </svg>
+
+      {/* Kelompok ikan kecil berenang tenang di perairan dangkal Hero */}
+      <div
+        className="drift"
+        style={{ "--y": "76%", "--dur": "50s", "--delay": "-12s", "--o": 0.8 }}
+      >
+        <div className="bob" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+          <Fish width={38} color="#ffd166" accent="#ff9f7a" />
+          <Fish width={26} color="#5cf2d6" accent="#8fd6e0" style={{ marginTop: "11px" }} />
+          <Fish width={32} color="#ff9f7a" accent="#ffd166" style={{ marginTop: "-6px" }} />
+        </div>
+      </div>
+
+      <div
+        className="drift-rev decor-more"
+        style={{ "--y": "86%", "--dur": "60s", "--delay": "-28s", "--o": 0.72 }}
+      >
+        <div className="bob" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <Fish width={30} color="#8fd6e0" accent="#5cf2d6" />
+          <Fish width={22} color="#ffe08a" accent="#ff9f7a" style={{ marginTop: "9px" }} />
         </div>
       </div>
 

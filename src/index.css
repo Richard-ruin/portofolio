@@ -130,7 +130,12 @@ main :where(a, button):focus-visible {
 }
 
 .zone-about {
-  background-image: linear-gradient(180deg, #7fcddd 0%, #6cc0d6 100%);
+  background-image: linear-gradient(
+    180deg,
+    #60b6cf 0%,
+    #4fa5c3 52%,
+    #3c8fb0 100%
+  );
   color: var(--color-ink);
 }
 
@@ -175,15 +180,19 @@ main :where(a, button):focus-visible {
 
 /* Blok transisi 160px tanpa teks */
 .depth-step {
+  position: relative;
   height: 160px;
   width: 100%;
+  overflow: hidden;
   pointer-events: none;
+  user-select: none;
 }
 .depth-step-hero-about {
-  background-image: linear-gradient(180deg, var(--color-shallow), #7fcddd);
+  height: clamp(120px, 16vh, 175px);
+  background-color: var(--color-shallow);
 }
 .depth-step-about-projects {
-  background-image: linear-gradient(180deg, #6cc0d6, var(--color-deep));
+  background-image: linear-gradient(180deg, #256282, var(--color-deep));
 }
 .depth-step-projects-skills {
   background-image: linear-gradient(180deg, #0a2c4e, var(--color-abyss));
@@ -520,7 +529,7 @@ main :where(a, button):focus-visible {
   animation-name: drift-x-rev;
 }
 
-.drift-rev > svg {
+.drift-rev svg {
   transform: scaleX(-1);
 }
 
@@ -677,6 +686,103 @@ main :where(a, button):focus-visible {
   animation-delay: -2s;
 }
 
+.surface-shimmer-lines {
+  position: absolute;
+  left: 2%;
+  bottom: 4%;
+  width: clamp(260px, 42vw, 540px);
+  height: auto;
+  pointer-events: none;
+}
+
+/* --- Batas permukaan laut (Sea Surface Transition) ----------------- */
+.sea-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.surface-ray {
+  position: absolute;
+  top: -15%;
+  left: var(--x, 80%);
+  width: var(--w, 140px);
+  height: 145%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 220, 0.45) 0%,
+    rgba(255, 246, 214, 0.34) 48%,
+    rgba(228, 246, 250, 0.14) 100%
+  );
+  transform-origin: top center;
+  transform: rotate(var(--r, 18deg));
+  filter: blur(2px);
+  opacity: var(--o, 0.35);
+  animation: beam-sway var(--dur, 18s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+.surface-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.surface-track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.surface-track-back {
+  animation: surface-shift 28s linear infinite reverse;
+}
+
+.surface-track-front {
+  animation: surface-shift 20s linear infinite;
+}
+
+.surface-refraction {
+  animation: refraction-glow 6s ease-in-out infinite;
+}
+
+/* --- Bawah laut Tentang Saya: partikel halus & terumbu karang ------ */
+.water-mote {
+  position: absolute;
+  width: var(--size, 2.5px);
+  height: var(--size, 2.5px);
+  border-radius: 50%;
+  background: rgba(235, 252, 255, 0.72);
+  box-shadow: 0 0 6px rgba(228, 246, 250, 0.5);
+  animation: mote-drift var(--dur, 16s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.underwater-reef {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  width: 100%;
+  height: clamp(110px, 16vw, 195px);
+  pointer-events: none;
+}
+
+.kelp-sway {
+  animation: kelp-sway 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.kelp-sway-alt {
+  animation-duration: 9.2s;
+  animation-delay: -3s;
+}
+
 .gull .wing-left,
 .gull .wing-right {
   transform-origin: 50% 100%;
@@ -689,17 +795,18 @@ main :where(a, button):focus-visible {
 /* --- Zona cahaya: sinar, penyu, pari ------------------------------ */
 .beam {
   position: absolute;
-  top: -12%;
-  left: var(--x, 20%);
-  width: var(--w, 90px);
-  height: 120%;
+  top: -10%;
+  left: var(--x, 78%);
+  width: var(--w, 120px);
+  height: 130%;
   background: linear-gradient(
     180deg,
-    rgba(228, 246, 250, 0.55) 0%,
-    rgba(228, 246, 250, 0.16) 45%,
-    rgba(228, 246, 250, 0) 80%
+    rgba(255, 246, 214, 0.52) 0%,
+    rgba(228, 246, 250, 0.22) 45%,
+    rgba(228, 246, 250, 0) 82%
   );
-  transform: rotate(var(--r, 12deg));
+  transform-origin: top center;
+  transform: rotate(var(--r, 18deg));
   filter: blur(2px);
   opacity: var(--o, 0.35);
   animation: beam-sway var(--dur, 18s) ease-in-out infinite;
@@ -971,6 +1078,47 @@ main :where(a, button):focus-visible {
   }
 }
 
+@keyframes surface-shift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes refraction-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes mote-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes kelp-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
 @keyframes sun-breathe {
   0%,
   100% {
@@ -1113,6 +1261,13 @@ main :where(a, button):focus-visible {
     bottom: 4px;
     width: clamp(280px, 82vw, 370px);
     opacity: 0.95;
+  }
+
+  .surface-track-front {
+    animation-duration: 30s;
+  }
+  .surface-track-back {
+    animation-duration: 42s;
   }
 
   .depth-meter {

@@ -576,7 +576,7 @@ main :where(a, button):focus-visible {
   will-change: transform, opacity;
 }
 
-/* --- Hero: pantai ------------------------------------------------- */
+/* --- Hero: pulau tropis ------------------------------------------- */
 .sun {
   position: absolute;
   top: 12%;
@@ -612,43 +612,69 @@ main :where(a, button):focus-visible {
   animation: sun-breathe 16s ease-in-out infinite reverse;
 }
 
-.waves {
+.tropical-island {
   position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: var(--shore-h);
+  right: clamp(-48px, -1.5vw, 0px);
+  bottom: clamp(-14px, 1.5vh, 24px);
+  width: clamp(440px, 49vw, 720px);
+  pointer-events: none;
+  z-index: 1;
 }
 
-.wave-track {
-  position: absolute;
-  left: 0;
-  bottom: calc(var(--sand-h) + 8px);
-  width: 200%;
-  animation: wave-shift 26s linear infinite;
+.palm-crown {
+  animation: palm-sway 7.5s ease-in-out infinite;
   will-change: transform;
 }
 
-.wave-track svg {
-  width: 100%;
-  height: auto;
+.palm-crown-sub {
+  animation-name: palm-sway-alt;
+  animation-duration: 9.2s;
+  animation-delay: -2.4s;
 }
 
-.wave-track-2 {
-  bottom: calc(var(--sand-h) + 36px);
-  animation-duration: 17s;
-  animation-direction: reverse;
-}
-.wave-track-3 {
-  bottom: calc(var(--sand-h) + 64px);
-  animation-duration: 34s;
+.island-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: island-wave-pulse 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-.sand {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -2px;
-  width: 100%;
-  height: var(--sand-h);
+.island-wave-2 {
+  animation-duration: 8.5s;
+  animation-delay: -2.8s;
+}
+
+.island-wave-3 {
+  animation-duration: 7.4s;
+  animation-delay: -1.4s;
+}
+
+.island-foam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: island-foam-breathe 6s ease-in-out infinite;
+}
+
+.island-fish {
+  will-change: transform;
+  animation: island-fish-swim-a 12s ease-in-out infinite;
+}
+
+.island-fish-2 {
+  animation-name: island-fish-swim-b;
+  animation-duration: 14.5s;
+  animation-delay: -4s;
+}
+
+.island-fish-3 {
+  animation-duration: 16s;
+  animation-delay: -7s;
+}
+
+.island-fish-4 {
+  animation-name: island-fish-swim-b;
+  animation-duration: 13s;
+  animation-delay: -2s;
 }
 
 .gull .wing-left,
@@ -872,12 +898,76 @@ main :where(a, button):focus-visible {
   }
 }
 
-@keyframes wave-shift {
-  from {
-    transform: translate3d(0, 0, 0);
+@keyframes palm-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
   }
-  to {
-    transform: translate3d(-50%, 0, 0);
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes palm-sway-alt {
+  0%,
+  100% {
+    transform: rotate(2.6deg);
+  }
+  50% {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes island-wave-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.985);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-4px, 2px, 0) scale(1.018);
+    opacity: 0.88;
+  }
+}
+
+@keyframes island-foam-breathe {
+  0%,
+  100% {
+    transform: scale(0.992);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.015);
+    opacity: 0.78;
+  }
+}
+
+@keyframes island-fish-swim-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate3d(18px, -7px, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(32px, 2px, 0) rotate(-1deg);
+  }
+  75% {
+    transform: translate3d(14px, 8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes island-fish-swim-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+  30% {
+    transform: translate3d(-20px, -6px, 0) rotate(-2deg);
+  }
+  65% {
+    transform: translate3d(-32px, 5px, 0) rotate(1deg);
   }
 }
 
@@ -996,12 +1086,20 @@ main :where(a, button):focus-visible {
 }
 
 /* ------------------------------------------------------------------ */
-/* Mobile: kurangi jumlah elemen bergerak                              */
+/* Tablet & Mobile: jaga ilustrasi tetap proporsional & tidak menimpa  */
 /* ------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .tropical-island {
+    right: -36px;
+    bottom: -4px;
+    width: clamp(320px, 50vw, 480px);
+    opacity: 0.92;
+  }
+}
+
 @media (max-width: 639px) {
   .decor-more,
-  .sun-haze,
-  .wave-track-3 {
+  .sun-haze {
     display: none;
   }
 
@@ -1010,11 +1108,11 @@ main :where(a, button):focus-visible {
     right: 4%;
   }
 
-  .wave-track {
-    animation-duration: 40s;
-  }
-  .wave-track-2 {
-    animation-duration: 28s;
+  .tropical-island {
+    right: -28px;
+    bottom: 4px;
+    width: clamp(280px, 82vw, 370px);
+    opacity: 0.95;
   }
 
   .depth-meter {

@@ -1,8 +1,9 @@
 import { Briefcase, GraduationCap } from "lucide-react";
 import Sunlight from "../scenes/Sunlight";
 import Reveal from "./Reveal";
-import { education, experience } from "../content";
+import { education, experience, profile } from "../content";
 import { pick } from "../lib/text";
+import profilePhoto from "../image/IMG_5933.JPG";
 
 export default function About({ t, lang }) {
   return (
@@ -14,9 +15,22 @@ export default function About({ t, lang }) {
           <Reveal>
             <p className="kicker">{t.about.kicker}</p>
             <h2 className="section-title">{t.about.title}</h2>
-            <p className="mt-6 max-w-2xl text-pretty text-[1.0625rem] leading-[1.75] text-ink/80">
-              {t.about.body}
-            </p>
+
+            <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-start">
+              <div className="panel-light w-40 shrink-0 overflow-hidden p-1.5 shadow-sm sm:w-44">
+                <img
+                  src={profilePhoto}
+                  alt={profile.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/5] w-full rounded-[1.125rem] object-cover object-top"
+                />
+              </div>
+
+              <p className="max-w-xl text-pretty text-[1.0625rem] leading-[1.75] text-ink/80">
+                {t.about.body}
+              </p>
+            </div>
           </Reveal>
 
           <div className="space-y-5">

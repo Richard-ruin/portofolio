@@ -5,10 +5,10 @@ import { education, experience, profile } from "../content";
 import { pick } from "../lib/text";
 import profilePhoto from "../image/IMG_5933.JPG";
 
-export default function About({ t, lang }) {
+export default function About({ t, lang, isNight }) {
   return (
     <section id="about" className="zone-about section py-20 md:py-28">
-      <Sunlight />
+      <Sunlight isNight={isNight} />
 
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">

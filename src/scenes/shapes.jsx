@@ -43,7 +43,7 @@ export function Fish({
   );
 }
 
-export function Gull({ width = 44 }) {
+export function Gull({ width = 44, color = "#0a3a52" }) {
   return (
     <svg
       viewBox="0 0 64 26"
@@ -54,7 +54,7 @@ export function Gull({ width = 44 }) {
     >
       <g
         fill="none"
-        stroke="#0a3a52"
+        stroke={color}
         strokeWidth="2.4"
         strokeLinecap="round"
         opacity="0.75"

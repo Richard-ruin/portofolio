@@ -39,6 +39,8 @@ export const ui = {
       navLabel: "Navigasi utama",
       homeLabel: "Kembali ke atas",
       languageLabel: "Pilih bahasa",
+      themeToNight: "Aktifkan mode malam",
+      themeToDay: "Aktifkan mode siang",
     },
     nav: {
       projects: "Proyek",
@@ -134,6 +136,8 @@ export const ui = {
       navLabel: "Main navigation",
       homeLabel: "Back to top",
       languageLabel: "Choose language",
+      themeToNight: "Switch to night mode",
+      themeToDay: "Switch to day mode",
     },
     nav: {
       projects: "Projects",
@@ -224,40 +228,89 @@ export const ui = {
 };
 
 /**
- * Proyek. `detail` hanya memuat fakta dari INFO-RICHARD.md.
- * Lunance sengaja memakai `detailPending` karena kontribusi dan teknologinya
- * belum terverifikasi di kode.
+ * Proyek. `detail` hanya memuat fakta terverifikasi dari INFO-RICHARD.md.
  */
 export const projects = [
   {
     slug: "lunance",
     name: "Lunance",
     featured: true,
-    role: L("Backend & AI Developer", "Backend & AI Developer"),
+    role: L("AI & Full-Stack Developer", "AI & Full-Stack Developer"),
     status: L(
-      "Backend tersedia, antarmuka dalam pengembangan",
-      "Backend available, interface in development",
+      "AI Lokal IndoBERT + Flutter (v2 terverifikasi)",
+      "Local IndoBERT AI + Flutter (v2 verified)",
     ),
     summary: L(
-      "Aplikasi keuangan pribadi berbasis AI untuk mencatat transaksi, menganalisis pola pengeluaran, dan memberi wawasan keuangan.",
-      "An AI-powered personal finance app for recording transactions, analysing spending patterns, and offering financial insights.",
+      "Aplikasi manajemen keuangan pribadi berbasis AI lokal (IndoBERT fine-tuned, tanpa API eksternal) dengan backend FastAPI, analitik ML, dan aplikasi mobile Flutter.",
+      "A personal finance app powered by local fine-tuned IndoBERT AI (zero external APIs), built with a FastAPI backend, local ML analytics, and a Flutter mobile app.",
     ),
     repo: "https://github.com/Richard-ruin/lunance-app",
-    // TODO: teknologi & kontribusi Lunance sengaja kosong sampai diverifikasi di repo.
-    tech: [],
-    detailPending: true,
+    tech: ["Python", "IndoBERT", "PyTorch", "FastAPI", "MongoDB", "Flutter", "scikit-learn"],
+    detailPending: false,
     detail: {
       id: {
         overview:
-          "Lunance adalah aplikasi keuangan pribadi berbasis AI. Bagian backend sudah ada di repo, sedangkan antarmuka masih dalam pengembangan.",
-        features: [],
-        tech: [],
+          "Lunance v2 adalah aplikasi manajemen keuangan pribadi yang sepenuhnya berjalan dengan AI lokal berbasis indobenchmark/indobert-base-p1 (tanpa API eksternal). Dua model IndoBERT di-fine-tune secara lokal di GPU (FP16) untuk klasifikasi 10 intent (val accuracy 83,75%, macro F1 0,7964) dan 18 kategori keuangan (val accuracy 95,66%, macro F1 0,9476), meraih akurasi benchmark unseen 22/22 (100%) dengan latensi median 21,25 ms. Pipeline NLU tersebut dipadukan dengan backend FastAPI, MongoDB, analitik statsmodels/scikit-learn, dan aplikasi mobile Flutter Material 3 yang terverifikasi berjalan langsung di emulator Android Pixel 6.",
+        features: [
+          "Chat asisten keuangan lokal (Luna) berbasis IndoBERT NLU dengan kartu konfirmasi/batal transaksi & WebSocket real-time (backend/app/ml/indobert_engine.py, backend/app/services/luna_assistant.py)",
+          "Klasifikasi 10 intent & 18 kategori 50/30/20 serta ekstraktor nominal/slang rupiah & tanggal Indonesia (backend/app/ml/taxonomy.py, backend/app/ml/entity_extractor.py)",
+          "Pencarian semantik transaksi berbasis cosine similarity embedding IndoBERT (backend/app/services/finance_service.py)",
+          "Dashboard saldo, arus kas, alokasi 50/30/20, Financial Health Score (0–100), dan target tabungan dengan grafik fl_chart (lunance/lib/screens/home/dashboard_screen.dart)",
+          "Proyeksi pengeluaran time-series (statsmodels) dan deteksi anomali transaksi (scikit-learn IsolationForest) (backend/app/services/prediction_service.py)",
+          "Ekspor laporan Excel (.xlsx via openpyxl), autentikasi Argon2id + PyJWT, dan aplikasi mobile Flutter Material 3 dengan tema gelap/terang (lunance/lib/)",
+        ],
+        tech: [
+          {
+            label: "AI & ML Lokal",
+            items: [
+              "IndoBERT (indobert-base-p1)",
+              "PyTorch (CUDA FP16)",
+              "HuggingFace Transformers",
+              "scikit-learn",
+              "statsmodels",
+            ],
+          },
+          {
+            label: "Backend & Data",
+            items: ["Python", "FastAPI", "WebSocket", "MongoDB", "Argon2id & PyJWT", "openpyxl"],
+          },
+          {
+            label: "Aplikasi Mobile",
+            items: ["Flutter", "Dart", "Provider", "fl_chart", "Material 3"],
+          },
+        ],
       },
       en: {
         overview:
-          "Lunance is an AI-powered personal finance app. The backend already exists in the repo, while the interface is still in development.",
-        features: [],
-        tech: [],
+          "Lunance v2 is a personal finance application powered entirely by local AI using fine-tuned indobenchmark/indobert-base-p1 (zero external APIs). Two IndoBERT models were fine-tuned locally on GPU (FP16) for 10-class intent classification (83.75% val accuracy, 0.7964 macro F1) and 18-class financial categorisation (95.66% val accuracy, 0.9476 macro F1), achieving 22/22 (100%) on an unseen Indonesian benchmark at 21.25 ms median latency. The NLU pipeline connects to a FastAPI backend, MongoDB, statsmodels/scikit-learn analytics, and a Flutter Material 3 mobile app verified live on a Pixel 6 Android emulator.",
+        features: [
+          "Local AI finance chat (Luna) powered by IndoBERT NLU with transaction confirmation/cancel cards & real-time WebSocket (backend/app/ml/indobert_engine.py, backend/app/services/luna_assistant.py)",
+          "10-intent & 18-category 50/30/20 classification plus Indonesian currency slang & date entity extraction (backend/app/ml/taxonomy.py, backend/app/ml/entity_extractor.py)",
+          "Semantic transaction search via IndoBERT embedding cosine similarity (backend/app/services/finance_service.py)",
+          "Financial dashboard with balance, cash flow, 50/30/20 breakdown, Financial Health Score (0–100), and savings goals using fl_chart (lunance/lib/screens/home/dashboard_screen.dart)",
+          "Time-series expense forecasting (statsmodels) and spending anomaly detection (scikit-learn IsolationForest) (backend/app/services/prediction_service.py)",
+          "Excel (.xlsx via openpyxl) export, Argon2id + PyJWT authentication, and Flutter Material 3 mobile app with light/dark themes (lunance/lib/)",
+        ],
+        tech: [
+          {
+            label: "Local AI & ML",
+            items: [
+              "IndoBERT (indobert-base-p1)",
+              "PyTorch (CUDA FP16)",
+              "HuggingFace Transformers",
+              "scikit-learn",
+              "statsmodels",
+            ],
+          },
+          {
+            label: "Backend & Data",
+            items: ["Python", "FastAPI", "WebSocket", "MongoDB", "Argon2id & PyJWT", "openpyxl"],
+          },
+          {
+            label: "Mobile App",
+            items: ["Flutter", "Dart", "Provider", "fl_chart", "Material 3"],
+          },
+        ],
       },
     },
   },

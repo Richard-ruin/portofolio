@@ -12,7 +12,39 @@ const WATER_MOTES = [
   { x: "76%", y: "78%", size: 2, dur: 16, delay: -3 },
 ];
 
-function UnderwaterReef() {
+function UnderwaterReef({ isNight = false }) {
+  const r = isNight
+    ? {
+        back0: "#143757",
+        back1: "#0f2c48",
+        front0: "#123250",
+        front1: "#0d2842",
+        kelp1: "#29696b",
+        kelp2: "#368080",
+        kelp3: "#20555c",
+        coral: "#b8746c",
+        brain: "#346e7c",
+        brainLine: "#5f9fac",
+        fan: "#3c7491",
+        fanLine: "#6fa6c2",
+        rock: "#133554",
+      }
+    : {
+        back0: "#327ea3",
+        back1: "#26688a",
+        front0: "#2d7497",
+        front1: "#235f7f",
+        kelp1: "#4ea89d",
+        kelp2: "#67bfb1",
+        kelp3: "#3d8f8b",
+        coral: "#e89f88",
+        brain: "#6ab7ba",
+        brainLine: "#9bdad8",
+        fan: "#76b9d0",
+        fanLine: "#a9dce8",
+        rock: "#2b6e8f",
+      };
+
   return (
     <svg
       className="underwater-reef"
@@ -23,12 +55,12 @@ function UnderwaterReef() {
     >
       <defs>
         <linearGradient id="reef-floor-back" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#327ea3" stopOpacity="0.48" />
-          <stop offset="100%" stopColor="#26688a" stopOpacity="0.88" />
+          <stop offset="0%" stopColor={r.back0} stopOpacity="0.48" />
+          <stop offset="100%" stopColor={r.back1} stopOpacity="0.88" />
         </linearGradient>
         <linearGradient id="reef-floor-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2d7497" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#235f7f" stopOpacity="0.96" />
+          <stop offset="0%" stopColor={r.front0} stopOpacity="0.72" />
+          <stop offset="100%" stopColor={r.front1} stopOpacity="0.96" />
         </linearGradient>
       </defs>
 
@@ -42,17 +74,17 @@ function UnderwaterReef() {
       <g className="kelp-sway" style={{ transformOrigin: "88px 190px" }}>
         <path
           d="M 88 192 C 74 148 98 112 80 74 C 102 108 88 148 98 192 Z"
-          fill="#4ea89d"
+          fill={r.kelp1}
           opacity="0.78"
         />
         <path
           d="M 106 194 C 118 156 102 124 120 92 C 114 130 124 162 114 194 Z"
-          fill="#67bfb1"
+          fill={r.kelp2}
           opacity="0.72"
         />
         <path
           d="M 68 194 C 52 162 66 134 52 106 C 72 134 64 164 76 194 Z"
-          fill="#3d8f8b"
+          fill={r.kelp3}
           opacity="0.72"
         />
       </g>
@@ -63,19 +95,19 @@ function UnderwaterReef() {
         <path
           d="M 156 192 L 156 144 M 156 168 C 142 158 138 146 140 134 M 156 160 C 170 150 176 140 174 128 M 156 148 C 148 136 148 128 154 120"
           fill="none"
-          stroke="#e89f88"
+          stroke={r.coral}
           strokeWidth="8"
           strokeLinecap="round"
         />
         {/* Karang bulat lembut */}
         <path
           d="M 190 192 C 190 168 214 156 236 162 C 254 167 262 180 262 192 Z"
-          fill="#6ab7ba"
+          fill={r.brain}
         />
         <path
           d="M 204 176 Q 224 168 244 178 M 200 185 Q 224 178 250 186"
           fill="none"
-          stroke="#9bdad8"
+          stroke={r.brainLine}
           strokeWidth="2"
           strokeLinecap="round"
           opacity="0.55"
@@ -86,12 +118,12 @@ function UnderwaterReef() {
       <g className="kelp-sway kelp-sway-alt" style={{ transformOrigin: "540px 195px" }}>
         <path
           d="M 540 196 C 532 168 548 144 536 120 C 552 144 542 170 548 196 Z"
-          fill="#4ea89d"
+          fill={r.kelp1}
           opacity="0.52"
         />
         <path
           d="M 556 196 C 564 174 554 154 566 136 C 562 158 568 176 562 196 Z"
-          fill="#67bfb1"
+          fill={r.kelp2}
           opacity="0.48"
         />
       </g>
@@ -100,17 +132,17 @@ function UnderwaterReef() {
       <g className="kelp-sway kelp-sway-alt" style={{ transformOrigin: "1325px 192px" }}>
         <path
           d="M 1324 194 C 1310 148 1336 108 1316 68 C 1338 106 1326 148 1334 194 Z"
-          fill="#4ea89d"
+          fill={r.kelp1}
           opacity="0.8"
         />
         <path
           d="M 1344 194 C 1358 154 1340 120 1358 86 C 1352 126 1362 158 1352 194 Z"
-          fill="#67bfb1"
+          fill={r.kelp2}
           opacity="0.72"
         />
         <path
           d="M 1368 194 C 1380 164 1368 138 1382 114 C 1378 144 1386 168 1376 194 Z"
-          fill="#3d8f8b"
+          fill={r.kelp3}
           opacity="0.7"
         />
       </g>
@@ -120,20 +152,20 @@ function UnderwaterReef() {
         <path
           d="M 1246 192 L 1246 140 M 1246 166 C 1230 156 1226 144 1228 130 M 1246 156 C 1262 146 1268 134 1266 122"
           fill="none"
-          stroke="#e89f88"
+          stroke={r.coral}
           strokeWidth="8"
           strokeLinecap="round"
         />
         {/* Karang kipas pastel */}
         <path
           d="M 1184 192 C 1170 166 1178 142 1200 138 C 1218 135 1232 156 1220 192 Z"
-          fill="#76b9d0"
+          fill={r.fan}
           opacity="0.72"
         />
         <path
           d="M 1202 192 L 1200 144 M 1202 174 L 1184 156 M 1202 172 L 1216 156"
           fill="none"
-          stroke="#a9dce8"
+          stroke={r.fanLine}
           strokeWidth="2"
           strokeLinecap="round"
           opacity="0.6"
@@ -145,15 +177,15 @@ function UnderwaterReef() {
         d="M0 184 C 240 166 490 196 760 182 C 1020 168 1240 192 1440 176 L 1440 210 L 0 210 Z"
         fill="url(#reef-floor-front)"
       />
-      <ellipse cx="128" cy="192" rx="34" ry="12" fill="#2b6e8f" opacity="0.75" />
-      <ellipse cx="1290" cy="190" rx="42" ry="13" fill="#2b6e8f" opacity="0.75" />
-      <ellipse cx="780" cy="194" rx="28" ry="9" fill="#2b6e8f" opacity="0.55" />
+      <ellipse cx="128" cy="192" rx="34" ry="12" fill={r.rock} opacity="0.75" />
+      <ellipse cx="1290" cy="190" rx="42" ry="13" fill={r.rock} opacity="0.75" />
+      <ellipse cx="780" cy="194" rx="28" ry="9" fill={r.rock} opacity="0.55" />
     </svg>
   );
 }
 
-/** Zona cahaya (bawah laut): sinar matahari menembus permukaan, partikel halus, ikan, penyu, pari, dan terumbu karang. */
-export default function Sunlight() {
+/** Zona cahaya (bawah laut): sinar matahari/bulan menembus permukaan, partikel halus, ikan, penyu, pari, dan terumbu karang. */
+export default function Sunlight({ isNight = false }) {
   return (
     <div className="decor" aria-hidden="true">
       {/* Berkas cahaya matahari yang menembus dari permukaan laut menuju dasar */}
@@ -290,7 +322,7 @@ export default function Sunlight() {
       </div>
 
       {/* Dasar laut, tanaman laut, dan terumbu karang pastel */}
-      <UnderwaterReef />
+      <UnderwaterReef isNight={isNight} />
     </div>
   );
 }

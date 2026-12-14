@@ -11,6 +11,7 @@ import SeaSurface from "./scenes/SeaSurface";
 import { profile, projects, ui } from "./content";
 
 const LANG_KEY = "rp-lang";
+const THEME_KEY = "rp-theme";
 
 function readLang() {
   try {
@@ -21,6 +22,15 @@ function readLang() {
   }
 }
 
+function readTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "night" || stored === "day" ? stored : "day";
+  } catch {
+    return "day";
+  }
+}
+
 function parseRoute() {
   const match = window.location.hash.match(/^#\/p\/([\w-]+)$/);
   return match ? { name: "project", slug: match[1] } : { name: "home" };
@@ -28,8 +38,10 @@ function parseRoute() {
 
 export default function App() {
   const [lang, setLang] = useState(readLang);
+  const [theme, setTheme] = useState(readTheme);
   const [route, setRoute] = useState(parseRoute);
   const t = ui[lang];
+  const isNight = theme === "night";
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -39,6 +51,19 @@ export default function App() {
       /* localStorage bisa diblokir: bahasa tetap jalan tanpa disimpan */
     }
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* localStorage bisa diblokir: tema tetap jalan tanpa disimpan */
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "night" ? "day" : "night"));
+  };
 
   useEffect(() => {
     const onHashChange = () => {
@@ -89,17 +114,23 @@ export default function App() {
         {t.html.skip}
       </a>
 
-      <Nav t={t} lang={lang} onLangChange={setLang} />
+      <Nav
+        t={t}
+        lang={lang}
+        onLangChange={setLang}
+        isNight={isNight}
+        onThemeToggle={toggleTheme}
+      />
 
       {route.name === "project" ? (
         <ProjectDetail project={project} t={t} lang={lang} />
       ) : (
         <main id="main" tabIndex={-1}>
-          <Hero t={t} lang={lang} />
+          <Hero t={t} lang={lang} isNight={isNight} />
           <div className="depth-step depth-step-hero-about" aria-hidden="true">
-            <SeaSurface />
+            <SeaSurface isNight={isNight} />
           </div>
-          <About t={t} lang={lang} />
+          <About t={t} lang={lang} isNight={isNight} />
           <div className="depth-step depth-step-about-projects" aria-hidden="true" />
           <Projects t={t} lang={lang} />
           <div className="depth-step depth-step-projects-skills" aria-hidden="true" />

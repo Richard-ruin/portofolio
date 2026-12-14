@@ -63,6 +63,16 @@ function FeaturedCard({ project, t, lang }) {
             </div>
           </dl>
 
+          {project.tech?.length ? (
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {project.tech.map((tech) => (
+                <li key={tech} className="chip">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a className="btn btn-glow" href={`#/p/${project.slug}`}>
               {t.projects.detail}

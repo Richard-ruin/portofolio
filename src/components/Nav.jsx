@@ -1,6 +1,9 @@
+import { Moon, Sun } from "lucide-react";
 import { profile, languages } from "../content";
 
-export default function Nav({ t, lang, onLangChange }) {
+export default function Nav({ t, lang, onLangChange, isNight, onThemeToggle }) {
+  const themeLabel = isNight ? t.html.themeToDay : t.html.themeToNight;
+
   return (
     <header className="nav-shell">
       <nav className="nav-pill" aria-label={t.html.navLabel}>
@@ -29,6 +32,21 @@ export default function Nav({ t, lang, onLangChange }) {
               {t.nav.contact}
             </a>
           </div>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={themeLabel}
+            aria-pressed={isNight}
+            title={themeLabel}
+            onClick={onThemeToggle}
+          >
+            {isNight ? (
+              <Sun size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
+          </button>
 
           <div className="lang-switch" role="group" aria-label={t.html.languageLabel}>
             {languages.map((item) => (
